@@ -65,7 +65,7 @@ class InviteStore {
 		$conds = [ 'is_hash' => $hash ];
 		$res = $this->db->selectRow( $this->dbTable, $fields, $conds, __METHOD__ );
 
-		return $this->rowToArray( $res );
+		return $res === false ? null : $this->rowToArray( $res );
 	}
 
 	public function addSignupDate( User $user, $hash ) {
@@ -77,11 +77,8 @@ class InviteStore {
 		$this->db->update( $this->dbTable, $data, $conds, __METHOD__ );
 	}
 
-	protected function rowToArray( $row ) {
+	protected function rowToArray( $row ): array {
 		$array = [];
-		if ( $row === false ) {
-			return null;
-		}
 
 		foreach ( $row as $key => $value ) {
 			if ( $key === 'is_groups' ) {

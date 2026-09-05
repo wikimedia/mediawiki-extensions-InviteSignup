@@ -83,6 +83,9 @@ class InviteSignupHooks {
 		);
 
 		$invite = $store->getInvite( $wgInviteSignupHash );
+		if ( !$invite ) {
+			return true;
+		}
 
 		MediaWikiServices::getInstance()
 			->getUserOptionsManager()

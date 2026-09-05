@@ -98,12 +98,12 @@ class SpecialInviteSignup extends SpecialPage {
 			Html::openElement( 'table', [ 'class' => 'wikitable' ] ) .
 			Html::openElement( 'thead' ) .
 			Html::openElement( 'tr' ) .
-			Html::element( 'th', null, $this->msg( 'is-tableth-date' )->text() ) .
-			Html::element( 'th', null, $this->msg( 'is-tableth-email' )->text() ) .
-			Html::element( 'th', null, $this->msg( 'is-tableth-inviter' )->text() ) .
-			Html::element( 'th', null, $this->msg( 'is-tableth-signup' )->text() ) .
-			Html::element( 'th', null, $this->msg( 'is-tableth-groups' )->text() ) .
-			Html::element( 'th', null, '' ) .
+			Html::element( 'th', [], $this->msg( 'is-tableth-date' )->text() ) .
+			Html::element( 'th', [], $this->msg( 'is-tableth-email' )->text() ) .
+			Html::element( 'th', [], $this->msg( 'is-tableth-inviter' )->text() ) .
+			Html::element( 'th', [], $this->msg( 'is-tableth-signup' )->text() ) .
+			Html::element( 'th', [], $this->msg( 'is-tableth-groups' )->text() ) .
+			Html::element( 'th', [], '' ) .
 			$this->getAddRow() .
 			Html::closeElement( 'thead' )
 		);
@@ -128,15 +128,15 @@ class SpecialInviteSignup extends SpecialPage {
 			$out->addHTML(
 				Html::openElement( 'tr' ) .
 				Html::element( 'td', $whenSort, $when ) .
-				Html::element( 'td', null, $email ) .
-				Html::element( 'td', null, User::newFromId( $invite['inviter'] )->getName() ) .
+				Html::element( 'td', [], $email ) .
+				Html::element( 'td', [], User::newFromId( $invite['inviter'] )->getName() ) .
 				Html::element( 'td',
 					[ 'data-sort-value' => $invite['used'] ],
 					$invite['used'] ? $lang->userTimeAndDate( $invite['used'], $user ) : ''
 				) .
-				Html::element( 'td', null, $groups ) .
+				Html::element( 'td', [], $groups ) .
 				Html::rawElement( 'td',
-					null,
+					[],
 					$invite['used'] ? '' : $this->getDeleteButton( $invite['hash'] )
 				) .
 				Html::closeElement( 'tr' )
@@ -187,12 +187,12 @@ class SpecialInviteSignup extends SpecialPage {
 
 		return Html::openElement( 'tr' ) .
 			Html::openElement( 'form', $attribs ) .
-			Html::element( 'td', null, $lang->userTimeAndDate( wfTimestamp(), $user ) ) .
-			Html::rawElement( 'td', null, Html::input( 'email' ) ) .
-			Html::element( 'td', null, $user->getName() ) .
-			Html::element( 'td', null, '' ) .
-			Html::rawElement( 'td', null, implode( ' ', $groupChecks ) ) .
-			Html::rawElement( 'td', null, $add ) .
+			Html::element( 'td', [], $lang->userTimeAndDate( wfTimestamp(), $user ) ) .
+			Html::rawElement( 'td', [], Html::input( 'email' ) ) .
+			Html::element( 'td', [], $user->getName() ) .
+			Html::element( 'td', [], '' ) .
+			Html::rawElement( 'td', [], implode( ' ', $groupChecks ) ) .
+			Html::rawElement( 'td', [], $add ) .
 			Html::closeElement( 'form' ) .
 			Html::closeElement( 'tr' );
 	}
