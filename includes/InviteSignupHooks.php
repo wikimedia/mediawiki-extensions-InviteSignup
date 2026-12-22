@@ -113,5 +113,9 @@ class InviteSignupHooks {
 		}
 
 		$updater->addExtensionTable( 'invitesignup', "$dir/$type/invitesignup.sql" );
+		$updater->modifyExtensionTable( 'invitesignup', "$dir/$type/invitesignup_patch_null.sql" );
+		if ( $type === 'mysql' ) {
+			$updater->modifyExtensionTable( 'invitesignup', "$dir/mysql/restore_pending_invites.sql" );
+		}
 	}
 }
