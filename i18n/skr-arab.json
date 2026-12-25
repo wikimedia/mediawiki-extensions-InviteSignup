@@ -1,0 +1,21 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"invitesignup": "ایں وکی تے لوکاں کوں سݙا ݙیوو",
+	"is-desc": "ای میل سݙے بھیجو",
+	"is-tableth-date": "تریخ",
+	"is-tableth-email": "ای میل",
+	"is-tableth-inviter": "سݙݨ آلا",
+	"is-tableth-signup": "سائن اپ کیتا",
+	"is-tableth-groups": "گروہ",
+	"is-add": "شامل کرو",
+	"is-delete": "مٹاؤ",
+	"is-invalidemail": "<b>$1</b> درست ای میل پتہ کائنی۔",
+	"is-emailsubj": "تساکوں {{SITENAME}} وچ شامل تھیوݨ دی دعوت ہے",
+	"is-emailbody": "سلام،\n\n{{GENDER:$1|$1}} تساکوں {{SITENAME}} تے سائن اپ کرݨ دی دعوت ݙتی ہے۔\nتساں $2 تے سائن اپ کر سڳدے او",
+	"right-invitesignup": "ورتن آلیاں کوں سائن اپ دی دعوت ݙیوو",
+	"action-invitesignup": "ورتن آلیاں کوں ایں سائٹ تے سائن اپ کرݨ دی دعوت ݙیو"
+}
